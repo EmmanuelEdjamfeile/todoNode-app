@@ -55,6 +55,16 @@ app.put("/todos", (req, res) => {
 
   res.json(todo);
 });
+
+app.delete("/todos/:id", (req, res) => {
+  const todoId = req.params.id;
+  const todoIndex = todos.findIndex((t) => t.id === parseInt(todoId));
+
+  if (!todoIndex) return res.status(404).send("Todo to be deleted not found");
+
+  const deletedTodo = todos.splice(todoIndex, 1);
+  res.json(deletedTodo);
+});
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
